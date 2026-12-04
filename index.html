@@ -254,6 +254,7 @@
 
         /* Personal projects */
         .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+        @media (min-width: 1120px) { .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         .project { display: flex; flex-direction: column; overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s; }
         .project:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--accent) 60%, transparent); }
         .project-art { position: relative; height: 190px; overflow: hidden; border-bottom: 1px solid var(--border); display: grid; place-items: center; }
@@ -295,6 +296,15 @@
         .art-garage .gd-beam { opacity: .35; transition: opacity .4s; }
         .project:hover .art-garage .gd-beam { opacity: .9; }
         @keyframes gdspin { to { transform: rotate(360deg); } }
+
+        /* Focus Garden preview */
+        .art-focus { background: linear-gradient(#bfe3ff, #e9f7ff 55%, #9fd18a 55%); }
+        .art-focus svg { width: 74%; height: auto; overflow: visible; }
+        .art-focus .fg-plant { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(1); transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+        .art-focus .fg-grow { transform: scale(.35); }
+        .project:hover .art-focus .fg-grow { transform: scale(1); }
+        .art-focus .fg-ring { stroke-dasharray: 69; stroke-dashoffset: 69; transition: stroke-dashoffset 1.2s ease; }
+        .project:hover .art-focus .fg-ring { stroke-dashoffset: 6; }
 
         /* Catch Me preview */
         .art-catch { background: #0e1013; }
@@ -359,6 +369,7 @@
         [data-motion="off"] *, [data-motion="off"] *::before { animation: none !important; transition: none !important; }
         [data-motion="off"] .reveal { opacity: 1; transform: none; }
         [data-motion="off"] .project:hover .cm-pill, [data-motion="off"] .project:hover .art-money .draw, [data-motion="off"] .project:hover .art-garage .gd-wheel { animation: none !important; }
+        [data-motion="off"] .art-focus .fg-plant, [data-motion="off"] .art-focus .fg-ring { transition: none !important; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .reveal { opacity: 1; transform: none; }
@@ -532,7 +543,7 @@
                         <div class="tag">$ ls ~/personal-projects</div>
                         <h2>Personal projects</h2>
                     </div>
-                    <p>Things I build on my own time to try ideas out: a to-do app, a finance dashboard, a button that refuses to be clicked and a 3D garage you can drive around.</p>
+                    <p>Things I build on my own time to try ideas out: a to-do app, a finance dashboard, a button that refuses to be clicked, a 3D garage you can drive around and a focus timer that grows a garden.</p>
                 </div>
                 <div class="projects">
                     <article class="card project reveal" id="project-taskly">
@@ -619,6 +630,34 @@
                             <div class="project-links">
                                 <a class="btn btn-primary" href="https://nikitha922.github.io/garage-drive/" target="_blank" rel="noopener noreferrer">Play it ↗</a>
                                 <a class="btn" href="https://github.com/nikitha922/garage-drive" target="_blank" rel="noopener noreferrer">Source ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card project reveal" id="project-focus-garden">
+                        <div class="project-art art-focus" aria-hidden="true">
+                            <svg viewBox="0 0 240 120">
+                                <g fill="#8b5e3c">
+                                    <rect x="22" y="62" width="48" height="26" rx="5"/><rect x="76" y="62" width="48" height="26" rx="5"/><rect x="130" y="62" width="48" height="26" rx="5"/><rect x="184" y="62" width="40" height="26" rx="5"/>
+                                    <rect x="22" y="92" width="48" height="24" rx="5"/><rect x="76" y="92" width="48" height="24" rx="5"/><rect x="130" y="92" width="48" height="24" rx="5"/><rect x="184" y="92" width="40" height="24" rx="5"/>
+                                </g>
+                                <g class="fg-plant"><path d="M46 62 V44" stroke="#3f9d55" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="40" r="7" fill="#f2a33a"/><circle cx="46" cy="40" r="3" fill="#7a4a1f"/></g>
+                                <g class="fg-plant"><path d="M100 62 V50" stroke="#6d4c2f" stroke-width="4"/><path d="M100 24 L113 54 H87 Z" fill="#2f9e57"/><path d="M100 14 L110 38 H90 Z" fill="#3fb468"/></g>
+                                <g class="fg-plant"><path d="M154 62 V46" stroke="#3f9d55" stroke-width="3" stroke-linecap="round"/><ellipse cx="154" cy="40" rx="6" ry="9" fill="#5b8def"/></g>
+                                <g class="fg-plant fg-grow"><path d="M204 62 V44" stroke="#3f9d55" stroke-width="3" stroke-linecap="round"/><circle cx="204" cy="40" r="7" fill="#e8527a"/></g>
+                                <g class="fg-plant"><path d="M100 92 V80" stroke="#f2e8d5" stroke-width="5" stroke-linecap="round"/><path d="M90 80 a10 8 0 0 1 20 0 Z" fill="#e0534a"/></g>
+                                <circle cx="205" cy="22" r="15" fill="#fff" fill-opacity=".9"/>
+                                <circle cx="205" cy="22" r="11" fill="none" stroke="#2f9e57" stroke-opacity=".2" stroke-width="3"/>
+                                <circle class="fg-ring" cx="205" cy="22" r="11" fill="none" stroke="#2f9e57" stroke-width="3" stroke-linecap="round" transform="rotate(-90 205 22)"/>
+                            </svg>
+                        </div>
+                        <div class="project-body">
+                            <h3>Focus Garden</h3>
+                            <p>A focus timer that grows a 3D garden. Pick an everyday activity (workout, cooking, reading, study) and stay with the timer to grow its plant. Leave early and it wilts.</p>
+                            <div class="project-tags"><span>Three.js</span><span>TypeScript</span><span>WebGL</span><span>Vite</span></div>
+                            <div class="project-links">
+                                <a class="btn btn-primary" href="https://nikitha922.github.io/focus-garden/" target="_blank" rel="noopener noreferrer">Try it ↗</a>
+                                <a class="btn" href="https://github.com/nikitha922/focus-garden" target="_blank" rel="noopener noreferrer">Source ↗</a>
                             </div>
                         </div>
                     </article>
@@ -853,6 +892,7 @@
                 { label: 'Open Money Trail (finance dashboard)', hint: 'project ↗', run: function () { window.open('https://nikitha922.github.io/money-trail/', '_blank', 'noopener'); } },
                 { label: 'Open Catch Me (the button game)', hint: 'project ↗', run: function () { window.open('https://nikitha922.github.io/catch-me/', '_blank', 'noopener'); } },
                 { label: 'Open Garage Drive (3D driving game)', hint: 'project ↗', run: function () { window.open('https://nikitha922.github.io/garage-drive/', '_blank', 'noopener'); } },
+                { label: 'Open Focus Garden (focus timer)', hint: 'project ↗', run: function () { window.open('https://nikitha922.github.io/focus-garden/', '_blank', 'noopener'); } },
                 { label: 'Toggle light / dark theme', hint: 'action', run: toggleTheme },
                 { label: 'Copy email address', hint: 'action', run: copyEmail },
                 { label: 'Open LinkedIn', hint: 'link ↗', run: function () { window.open('https://www.linkedin.com/in/nikitha-madishetty', '_blank', 'noopener'); } },
